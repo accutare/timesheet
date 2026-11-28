@@ -129,6 +129,7 @@ td.name{font-weight:600}
       <a href="#geral" data-i18n="tabOverview">Visão geral</a>
       <a href="#funcionarias" data-i18n="tabTeam">Equipe</a>
       <a href="#clientes" data-i18n="tabClients">Clientes</a>
+      <a href="#empresas" data-i18n="tabCompanies">Empresas</a>
       <a href="#lancamentos" data-i18n="tabEntries">Lançamentos</a>
       <a href="#precos" data-i18n="tabRates">Preços</a>
       <a href="#conferencia"><span data-i18n="tabChecks">Conferência</span> <span class="count" id="alert-count"></span></a>
@@ -169,6 +170,18 @@ td.name{font-weight:600}
         <p class="foot" id="client-foot"></p>
       </div>
       <div class="grid" id="client-detail"></div>
+    </section>
+
+    <section class="view" id="v-empresas" hidden>
+      <div class="card">
+        <h2 data-i18n="companiesTitle">Empresas do grupo</h2>
+        <p class="hint" data-i18n="companiesHint"></p>
+      </div>
+      <div class="kpis" id="companies"></div>
+      <div class="card">
+        <h2 data-i18n="companiesNextTitle">Como vai funcionar</h2>
+        <p class="hint" data-i18n="companiesNext"></p>
+      </div>
     </section>
 
     <section class="view" id="v-lancamentos" hidden>
@@ -225,7 +238,7 @@ const DATA = /*DATA*/null;
 "use strict";
 /* ---------- idioma / language ---------- */
 const I18N = {
-pt:{appTitle:'Painel Timesheets',period:'Período',wholeYear:'Ano inteiro',tabOverview:'Visão geral',tabTeam:'Equipe',tabClients:'Clientes',tabEntries:'Lançamentos',tabRates:'Preços e faturamento',hvTitle:'Horas × faturamento',hvHint:'Barras: horas trabalhadas e faturamento de cada mês. A tabela mostra quanto entrou por hora trabalhada. Se esse valor cai, a equipe está trabalhando mais sem faturar na mesma proporção.',hvEmpty:'Ainda não há faturamento lançado. Preencha o faturamento de cada mês na aba <a href="#precos">Preços e faturamento</a>.',revTitle:'Faturamento de cada mês',revHint:'Valor total faturado (invoices emitidas) em cada mês. Usado no gráfico Horas × faturamento da Visão geral. Fica salvo neste navegador.',colMonth:'Mês',colRevenue:'Faturamento',colRevPerHour:'£ faturado por hora trabalhada',revenueLbl:'Faturamento',estValue:'Valor das horas pelos preços',missingWarn:'Meses com timesheets faltando aparecem com menos horas do que o real; veja Conferência.',tabChecks:'Conferência',
+pt:{appTitle:'Painel Timesheets',period:'Período',wholeYear:'Ano inteiro',tabOverview:'Visão geral',tabTeam:'Equipe',tabClients:'Clientes',tabCompanies:'Empresas',companiesTitle:'Empresas do grupo',companiesHint:'Os números do painel ainda não estão separados por empresa. Esta aba já mostra a estrutura; quando cada cliente tiver uma empresa definida, as horas aparecem aqui.',companiesNextTitle:'Como vai funcionar',companiesNext:'Cada cliente será ligado a uma empresa (Brasil, Bournemouth, Londres, Irlanda ou Portugal). A partir daí, o período, os gráficos e os rankings poderão ser filtrados por empresa. Enquanto isso não for definido, todas as horas ficam em "Sem empresa definida".',unassigned:'Sem empresa definida',assignedClients:'{n} clientes',notYet:'Ainda sem clientes ligados',tabEntries:'Lançamentos',tabRates:'Preços e faturamento',hvTitle:'Horas × faturamento',hvHint:'Barras: horas trabalhadas e faturamento de cada mês. A tabela mostra quanto entrou por hora trabalhada. Se esse valor cai, a equipe está trabalhando mais sem faturar na mesma proporção.',hvEmpty:'Ainda não há faturamento lançado. Preencha o faturamento de cada mês na aba <a href="#precos">Preços e faturamento</a>.',revTitle:'Faturamento de cada mês',revHint:'Valor total faturado (invoices emitidas) em cada mês. Usado no gráfico Horas × faturamento da Visão geral. Fica salvo neste navegador.',colMonth:'Mês',colRevenue:'Faturamento',colRevPerHour:'£ faturado por hora trabalhada',revenueLbl:'Faturamento',estValue:'Valor das horas pelos preços',missingWarn:'Meses com timesheets faltando aparecem com menos horas do que o real; veja Conferência.',tabChecks:'Conferência',
  months:['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],months3:['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],
  srcLabel:'{p} pessoas · {n} lançamentos · {a} a {b}',
  bannerHours:'<b>Dados reais</b> dos timesheets no Dropbox, lidos em {d}. Os timesheets não têm preço por hora, então o painel mostra horas. Para ver valores em £, preencha a aba <a href="#precos">Preços e faturamento</a>.',
@@ -257,7 +270,7 @@ pt:{appTitle:'Painel Timesheets',period:'Período',wholeYear:'Ano inteiro',tabOv
  aLongT:'{s} lançou {h} em {d}',aLongD:'Confira se não há linha duplicada ou horário digitado errado.',nothing:'Nada para conferir neste período.',
  pMissing:'Falta',pCheck:'Conferir',pNote:'Nota',noClientName:'Vários clientes (sem nome)',
  serv:{'Client Contact':'Contato com cliente','Company Secretarial':'Secretariado (Companies House)','Invoicing & Payments':'Invoices e pagamentos','Reports':'Relatórios','Other Client Work':'Outros (cliente)','Admin':'Admin interno','Training':'Treinamento','Internal Meeting':'Reunião interna'}},
-en:{appTitle:'Timesheet Dashboard',period:'Period',wholeYear:'Whole year',tabOverview:'Overview',tabTeam:'Team',tabClients:'Clients',tabEntries:'Entries',tabRates:'Rates & revenue',hvTitle:'Hours × revenue',hvHint:'Bars: hours worked and revenue for each month. The table shows how much came in per hour worked. If that figure drops, the team is working more without billing proportionally more.',hvEmpty:'No revenue entered yet. Enter each month\'s revenue in the <a href="#precos">Rates & revenue</a> tab.',revTitle:'Revenue per month',revHint:'Total invoiced in each month. Used in the Hours × revenue chart on the Overview. Saved in this browser.',colMonth:'Month',colRevenue:'Revenue',colRevPerHour:'£ billed per hour worked',revenueLbl:'Revenue',estValue:'Value of hours at rates',missingWarn:'Months with missing timesheets show fewer hours than were really worked; see Checks.',tabChecks:'Checks',
+en:{appTitle:'Timesheet Dashboard',period:'Period',wholeYear:'Whole year',tabOverview:'Overview',tabTeam:'Team',tabClients:'Clients',tabCompanies:'Companies',companiesTitle:'Group companies',companiesHint:'The dashboard figures are not split by company yet. This tab already shows the structure; once each client has a company assigned, its hours will appear here.',companiesNextTitle:'How it will work',companiesNext:'Each client will be linked to one company (Brazil, Bournemouth, London, Ireland or Portugal). Then the period, charts and rankings can be filtered by company. Until that is set, all hours sit under "No company assigned".',unassigned:'No company assigned',assignedClients:'{n} clients',notYet:'No clients linked yet',tabEntries:'Entries',tabRates:'Rates & revenue',hvTitle:'Hours × revenue',hvHint:'Bars: hours worked and revenue for each month. The table shows how much came in per hour worked. If that figure drops, the team is working more without billing proportionally more.',hvEmpty:'No revenue entered yet. Enter each month\'s revenue in the <a href="#precos">Rates & revenue</a> tab.',revTitle:'Revenue per month',revHint:'Total invoiced in each month. Used in the Hours × revenue chart on the Overview. Saved in this browser.',colMonth:'Month',colRevenue:'Revenue',colRevPerHour:'£ billed per hour worked',revenueLbl:'Revenue',estValue:'Value of hours at rates',missingWarn:'Months with missing timesheets show fewer hours than were really worked; see Checks.',tabChecks:'Checks',
  months:['January','February','March','April','May','June','July','August','September','October','November','December'],months3:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
  srcLabel:'{p} people · {n} entries · {a} to {b}',
  bannerHours:'<b>Real data</b> from the Dropbox timesheets, read on {d}. The timesheets have no hourly rates, so the dashboard shows hours. To see £ values, fill in the <a href="#precos">Rates &amp; revenue</a> tab.',
@@ -490,6 +503,16 @@ function renderClients(){
   hbar('ch-cl-staff',[...group(mp,e=>e.staff)].map(([k,v])=>[k,sum(v,e=>e.hours)]).sort((a,b)=>b[1]-a[1]),pal[1]);
 }
 
+const COMPANY_EN={'Brasil':'Brazil','Londres':'London','Irlanda':'Ireland'};
+function renderCompanies(){
+  const comps=D.companies||['Brasil','Bournemouth','Londres','Irlanda','Portugal'], map=D.clientCompany||{};
+  const cur=E.filter(e=>inPeriod(e)&&e.kind==='client');
+  const card=(name,list,nClients)=>{const S=stats(list);return kpi(esc(name),nClients?hrs(S.clientH):'—',nClients?t('assignedClients',{n:nClients}):t('notYet'));};
+  let html=comps.map(c=>{const cl=Object.keys(map).filter(k=>map[k]===c);return card(LANG==='en'?(COMPANY_EN[c]||c):c,cur.filter(e=>map[e.client]===c),cl.length);}).join('');
+  const un=cur.filter(e=>!map[e.client]);
+  html+=card(t('unassigned'),un,new Set(un.map(e=>e.client)).size);
+  document.getElementById('companies').innerHTML=html;
+}
 function entriesTable(list,noClient){
   return `<thead><tr><th>${t('colDate')}</th><th class="l">${t('colPerson')}</th>`+(noClient?'':`<th class="l">${t('colClient')}</th>`)+`<th class="l">${t('colService')}</th><th class="l">${t('colDesc')}</th><th>${t('colH')}</th>`+(hasRates()?`<th>${t('colValue')}</th>`:'')+'</tr></thead><tbody>'+
     (list.length?list.map(e=>`<tr><td class="mono">${dBR(e.date)}</td><td class="l">${esc(e.staff)}</td>${noClient?'':`<td class="l">${e.kind==='client'?esc(cn(e.client)):`<span class="pill muted">${t('internal')}</span>`}</td>`}<td class="l">${esc(sv(e.service))}</td><td class="wrap">${esc(e.desc)}</td><td>${NUM1.format(e.hours)}</td>${hasRates()?`<td>${val(e)?GBP2.format(val(e)):'—'}</td>`:''}</tr>`).join(''):`<tr><td colspan="7" class="empty">${t('noEntries')}</td></tr>`)+'</tbody>';
@@ -549,14 +572,14 @@ function applyLang(){
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{ LANG=b.dataset.lang; try{localStorage.setItem('ts-lang',LANG)}catch(_){} applyLang(); render(); });
 
-const VIEWS=['geral','funcionarias','clientes','lancamentos','precos','conferencia'];
+const VIEWS=['geral','funcionarias','clientes','empresas','lancamentos','precos','conferencia'];
 const currentView=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:'geral'};
 function render(){
   chartDefaults(); const v=currentView();
   VIEWS.forEach(x=>document.getElementById('v-'+x).hidden=x!==v);
   document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
   renderAlerts();
-  ({geral:renderGeral,funcionarias:renderStaff,clientes:renderClients,lancamentos:renderEntries,precos:renderRates,conferencia:()=>{}})[v]();
+  ({geral:renderGeral,funcionarias:renderStaff,clientes:renderClients,empresas:renderCompanies,lancamentos:renderEntries,precos:renderRates,conferencia:()=>{}})[v]();
 }
 document.getElementById('period').onchange=e=>{period=e.target.value;render()};
 ['f-staff','f-client','f-kind'].forEach(id=>document.getElementById(id).onchange=renderEntries);

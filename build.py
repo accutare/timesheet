@@ -30,6 +30,16 @@ def client_key(name: str) -> str:
     return " ".join(k.split())
 
 
+def read_date(src: str) -> str:
+    """Data em que o Dropbox foi lido (state/processed.json ao lado da pasta rows), não a data do build."""
+    proc = Path(src).parent / "processed.json"
+    if proc.exists():
+        ts = json.loads(proc.read_text()).get("checked_at")
+        if ts:
+            return datetime.fromisoformat(ts.replace("Z", "+00:00")).strftime("%d/%m/%Y")
+    return datetime.now().strftime("%d/%m/%Y")
+
+
 def main(src: str, out: str, aliases_path: str | None = None, notes_path: str | None = None) -> None:
     aliases = json.loads(Path(aliases_path).read_text()) if aliases_path else {}
     alias_keys = {client_key(k): v for k, v in aliases.items()}
@@ -79,9 +89,10 @@ def main(src: str, out: str, aliases_path: str | None = None, notes_path: str | 
     services = sorted({r["service"] for r in rows})
     si, ci, vi = ({v: i for i, v in enumerate(x)} for x in (staff, clients, services))
     data = {
-        "generated": datetime.now().strftime("%d/%m/%Y"),
+        "generated": read_date(src),
         "staff": staff, "clients": clients, "services": services,
         "rates": {}, "revenue": {}, "notes": notes,
+        "companies": ["Brasil", "Bournemouth", "Londres", "Irlanda", "Portugal"], "clientCompany": {},
         "rows": [[si[r["staff"]], r["date"], ci[r["client"]], vi[r["service"]], r["hours"], r["kind"], r["desc"]]
                  for r in sorted(rows, key=lambda r: (r["date"], r["staff"]))],
     }
