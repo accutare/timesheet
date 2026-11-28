@@ -2,7 +2,7 @@
 """Junta os CSVs normalizados dos timesheets e gera o painel com os dados embutidos.
 
 Uso:
-    python3 build.py <pasta_com_csvs> <saida.html> [aliases.json] [notes.json]
+    python3 build.py <pasta_com_csvs> <saida.html|saida.json> [aliases.json] [notes.json]
 
 Cada CSV tem o cabeçalho:
     staff,date,client,service,description,hours,kind,source
@@ -96,9 +96,13 @@ def main(src: str, out: str, aliases_path: str | None = None, notes_path: str | 
         "rows": [[si[r["staff"]], r["date"], ci[r["client"]], vi[r["service"]], r["hours"], r["kind"], r["desc"]]
                  for r in sorted(rows, key=lambda r: (r["date"], r["staff"]))],
     }
-    tpl = (HERE / "Sistema.html").read_text(encoding="utf-8")
-    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    Path(out).write_text(tpl.replace("/*DATA*/null", payload, 1), encoding="utf-8")
+    if out.endswith(".json"):
+        # Mesmo conteúdo do painel, só os dados: é o que a rotina diária envia ao site (docs/api-importacao.md).
+        Path(out).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    else:
+        tpl = (HERE / "Sistema.html").read_text(encoding="utf-8")
+        payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        Path(out).write_text(tpl.replace("/*DATA*/null", payload, 1), encoding="utf-8")
 
     print(f"{len(rows)} lançamentos · {len(staff)} pessoas · {len(clients)} clientes · ignorados: {dict(skipped)}")
 
